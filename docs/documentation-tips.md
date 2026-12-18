@@ -135,7 +135,7 @@ Date,Merchant,Item,Amount,Category,HSA/FSA?,Reimb. Date,Notes
 
 **Sort by**: Date (newest first) or Amount (biggest first) or Category.
 
-### What to Fill In
+### Tracking Log Columns
 
 | Column | What to Put |
 |--------|-------------|

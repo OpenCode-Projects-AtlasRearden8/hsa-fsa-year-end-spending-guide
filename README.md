@@ -17,11 +17,13 @@ For account holders who forfeit unused funds or pay tax pros to advise. Today th
 | [Common Missed Items](docs/common-missed-items.md) | What people forget until March with audit checklist |
 | [Documentation Tips](docs/documentation-tips.md) | 30-second receipt system that survives an audit |
 
+Also available as a static HTML site (open `index.html` in any browser).
+
 ---
 
 ## Usage
 
-### View the Guide Locally (HTML)
+### View the Guide Locally (HTML Site)
 
 ```bash
 # Open the static HTML site in your browser
@@ -31,6 +33,8 @@ xdg-open index.html
 # Or on Windows:
 start index.html
 ```
+
+Then navigate using the header links on each page.
 
 ### Read the Markdown Source
 
@@ -47,7 +51,6 @@ cat docs/documentation-tips.md
 ### Print the Year-End Checklist
 
 ```bash
-# Print the checklist (requires a markdown-to-pdf tool or browser print)
 # Option 1: Open in browser and print
 open docs/year-end-checklist.html
 # Then press Cmd+P (Mac) or Ctrl+P (Linux/Windows)
@@ -63,6 +66,8 @@ pandoc docs/year-end-checklist.md -o checklist.pdf
 grep -i "contact" docs/*.md
 grep -i "dental" docs/*.md
 grep -i "therapy" docs/*.md
+grep -i "blood pressure" docs/*.md
+grep -i "mileage" docs/*.md
 ```
 
 ### Set Up Your Receipt Tracking System
@@ -75,6 +80,17 @@ mkdir -p ~/HSA_FSA_Receipts/2025
 cat > ~/HSA_FSA_Receipts/tracking.csv << 'EOF'
 Date,Merchant,Item,Amount,Category,HSA/FSA?,Reimb. Date,Notes
 EOF
+```
+
+### Run a Monthly Receipt Audit (10 minutes)
+
+```bash
+# Set a recurring calendar event: "HSA Receipt Audit — 10 min" on the 1st of each month
+# Then:
+# 1. Open ~/HSA_FSA_Receipts/2025/ and verify all files match tracking.csv
+# 2. Open tracking.csv and check for any Day-45 alerts (60-day deadline warnings)
+# 3. Scan for any missing receipts and add them
+# 4. Verify cloud backup sync completed
 ```
 
 ---
